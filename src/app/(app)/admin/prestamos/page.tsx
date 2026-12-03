@@ -1,4 +1,4 @@
-import { Button, Card, Empty, Label, PageTitle, Pill } from "@/components/ui";
+import { Button, Card, Empty, Label, Notice, PageTitle, Pill } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth";
 import { dateLabel, dateTimeLabel, money } from "@/lib/format";
 import { LOAN_ACTION, LOAN_STATUS } from "@/lib/labels";
@@ -7,7 +7,8 @@ import { DecideForm } from "./decide";
 
 export const metadata = { title: "Préstamos" };
 
-export default async function AdminLoansPage() {
+export default async function AdminLoansPage({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
+  const { ok } = await searchParams;
   const { supabase } = await requireAdmin();
   const [{ data: loans }, { data: ov }, { data: rate }] = await Promise.all([
     supabase.from("loans").select("*, member:member_id(full_name), loan_installments(*), loan_events(*)").order("created_at", { ascending: false }),
@@ -22,6 +23,7 @@ export default async function AdminLoansPage() {
   return (
     <>
       <PageTitle>Préstamos</PageTitle>
+      {ok && <Notice>{ok}</Notice>}
       <p className="text-sm text-muted">Disponible en cuenta: <span className="num money text-ink">{money(ov?.cash)}</span> · Tasa vigente: {Number(rate ?? 0).toFixed(2).replace(".", ",")}% mensual (usura − 5 puntos)</p>
       <div className="grid gap-4 lg:grid-cols-2 items-start">
         <div className="flex flex-col gap-4">

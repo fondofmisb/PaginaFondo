@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 
 /** Enlaces de invitación y de cambio de contraseña que llegan por correo. */
 export async function GET(request: NextRequest) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
   const token_hash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
   const code = searchParams.get("code");
@@ -17,5 +17,6 @@ export async function GET(request: NextRequest) {
       ? await supabase.auth.exchangeCodeForSession(code)
       : { error: new Error("sin token") };
 
-  return NextResponse.redirect(new URL(error ? "/login?error=enlace" : next, origin));
+  // Redirección relativa: conserva el mismo dominio en el que se guardó la sesión.
+  return new NextResponse(null, { status: 303, headers: { Location: error ? "/login?error=enlace" : next } });
 }

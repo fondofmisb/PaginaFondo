@@ -22,7 +22,6 @@ export function DecideForm({ loan }: { loan: { id: string; amount: number; insta
       <div className="text-sm text-muted">Cuota: <span className="num text-ink">{money(loanPayment(a, n, r))}</span></div>
       <Field label="Mensaje para el socio (opcional)"><textarea name="message" rows={2} className={inputCls} /></Field>
       {state?.error && <Notice tone="bad">{state.error}</Notice>}
-      {state?.ok && <Notice>{state.ok}</Notice>}
       <div className="grid grid-cols-3 gap-2">
         <Button name="action" value="aprobar" disabled={pending || changed} title={changed ? "Si cambiaste algo, usa Modificar y devolver" : undefined}>Aprobar</Button>
         <Button name="action" value="devolver" variant="outline" disabled={pending || !changed}>Modificar y devolver</Button>

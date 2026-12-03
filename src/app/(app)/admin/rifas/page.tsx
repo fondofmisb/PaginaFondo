@@ -1,5 +1,5 @@
 import { RaffleBoard } from "@/components/raffle-board";
-import { Card, Empty, Label, PageTitle, Pill, Row } from "@/components/ui";
+import { Card, Empty, Label, Notice, PageTitle, Pill, Row } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth";
 import { dateLabel, money, pad2, todayBogota } from "@/lib/format";
 import { NewRaffleForm, ResultForm } from "./forms";
@@ -15,7 +15,8 @@ function nextDrawDate(today: string) {
   return today;
 }
 
-export default async function AdminRafflesPage() {
+export default async function AdminRafflesPage({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
+  const { ok } = await searchParams;
   const { supabase, profile } = await requireAdmin();
   const [{ data: raffles }, { data: members }] = await Promise.all([
     supabase.from("raffle_summary").select("*").order("draw_date", { ascending: false }).limit(12),
@@ -31,6 +32,7 @@ export default async function AdminRafflesPage() {
   return (
     <>
       <PageTitle>Rifas</PageTitle>
+      {ok && <Notice>{ok}</Notice>}
       {current ? (
         <>
           <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">

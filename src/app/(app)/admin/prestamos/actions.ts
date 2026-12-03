@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 
 export async function decideLoan(_: unknown, fd: FormData) {
@@ -16,7 +17,7 @@ export async function decideLoan(_: unknown, fd: FormData) {
   });
   if (error) return { error: error.message };
   revalidatePath("/admin/prestamos");
-  return { ok: action === "aprobar" ? "Préstamo aprobado y plan de pagos creado." : action === "devolver" ? "Devuelto al socio con los cambios." : "Solicitud negada." };
+  redirect("/admin/prestamos?ok=" + encodeURIComponent(action === "aprobar" ? "Préstamo aprobado y plan de pagos creado." : action === "devolver" ? "Devuelto al socio con los cambios." : "Solicitud negada."));
 }
 
 export async function payInstallment(fd: FormData) {

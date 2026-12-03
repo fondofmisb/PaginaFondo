@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FMISB · Plataforma del fondo
 
-## Getting Started
+Plataforma web del **Fondo Monetario de Inversiones Sánchez Barón**: aportes con comprobante, saldos, movimientos, rifas, préstamos entre socios, votaciones de inversión, extractos en PDF, cierre de mes y registro de cambios.
 
-First, run the development server:
+- **Página:** Next.js 16 (App Router) + Tailwind 4
+- **Base de datos, inicio de sesión y archivos:** Supabase (Postgres con seguridad por filas)
+- **Despliegue:** Vercel (plan Hobby)
+- **Copias de seguridad:** GitHub Actions, diario
+
+Las reglas del fondo están en [docs/reglas-del-fondo.md](docs/reglas-del-fondo.md) y la puesta en marcha en [docs/puesta-en-marcha.md](docs/puesta-en-marcha.md).
+
+## Desarrollo local
+
+Requiere Node 22 y Docker.
 
 ```bash
+npm install
+npx supabase start            # Supabase local con las migraciones de supabase/migrations
+cp .env.example .env.local    # llena con los valores que imprime `npx supabase status`
+node --env-file=.env.local scripts/crear-admin.mjs "Nombre" correo@ejemplo.com Clave-Temporal
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Los correos locales (invitaciones) se ven en Mailpit: http://127.0.0.1:54324
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pruebas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Reglas de la base de datos (repartos, cupos de rifa, préstamos, votos, cierre) en un Postgres limpio:
+psql -f supabase/tests/stubs.sql -f supabase/migrations/*.sql -f supabase/tests/escenario.sql
 
-## Learn More
+# Prueba de punta a punta con el navegador (Supabase local + npm run dev):
+bash tests/reset-local.sh && node tests/e2e.js
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Carpeta | Qué hay |
+|---|---|
+| `supabase/migrations` | Tablas, reglas de reparto, préstamos, rifas, cierre de mes, seguridad por filas y registro de cambios |
+| `src/app/(app)` | Pantallas del socio (`/inicio`, `/aportes`, …) |
+| `src/app/(app)/admin` | Pantallas del administrador |
+| `src/app/api/extracto` | Extracto mensual en PDF |
+| `src/app/api/cron` | Tareas diarias: mantener Supabase activo y recordatorios por correo |
+| `.github/workflows/respaldo.yml` | Copia de seguridad diaria de la base |

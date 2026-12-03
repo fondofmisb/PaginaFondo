@@ -10,7 +10,7 @@ export function NewRaffleForm({ suggested, quota, members, leftover }: { suggest
     <form action={action} className="flex flex-col gap-3">
       <div className="grid grid-cols-2 gap-3">
         <Field label="Fecha del sorteo" hint="Día 16 o último día del mes"><input name="draw_date" type="date" defaultValue={suggested} required className={inputCls} /></Field>
-        <Field label="Valor de la boleta"><input name="ticket_price" type="number" min={1} step={500} required className={inputCls} /></Field>
+        <Field label="Valor de la boleta"><input name="ticket_price" type="number" min={100} step={100} required className={inputCls} /></Field>
         <Field label="Cupo por socio" hint={`100 ÷ socios = ${quota}`}><input name="quota" type="number" min={1} max={100} defaultValue={quota} required className={inputCls} /></Field>
         <Field label="Lotería (opcional)"><input name="lottery_name" placeholder="La que juegue ese día" className={inputCls} /></Field>
       </div>
@@ -19,7 +19,6 @@ export function NewRaffleForm({ suggested, quota, members, leftover }: { suggest
       </Field>
       <p className="text-xs text-muted">El premio es el 50% de lo recaudado y se calcula solo.</p>
       {state?.error && <Notice tone="bad">{state.error}</Notice>}
-      {state?.ok && <Notice>{state.ok}</Notice>}
       <Button disabled={pending}>Abrir rifa</Button>
     </form>
   );
@@ -35,7 +34,6 @@ export function ResultForm({ raffleId }: { raffleId: string }) {
         <Field label="Lotería"><input name="lottery_name" placeholder="Ej.: Lotería de Bogotá" className={inputCls} /></Field>
       </div>
       {state?.error && <Notice tone="bad">{state.error}</Notice>}
-      {state?.ok && <Notice>{state.ok}</Notice>}
       <Button disabled={pending}>Confirmar resultado y cerrar</Button>
     </form>
   );

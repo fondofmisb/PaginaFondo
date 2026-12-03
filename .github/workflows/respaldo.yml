@@ -1,0 +1,30 @@
+# Copia de seguridad diaria de la base de datos (cláusula décima novena del contrato).
+# Guarda un volcado comprimido como artefacto de GitHub durante 30 días.
+# Requiere el secreto SUPABASE_DB_URL (Supabase → Connect → Session pooler, con la contraseña de la base).
+name: Respaldo diario
+on:
+  schedule:
+    - cron: "0 8 * * *" # 3:00 a. m. en Bogotá
+  workflow_dispatch:
+jobs:
+  respaldo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Instalar cliente de Postgres 17
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-17
+      - name: Volcar la base de datos
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          FECHA=$(date -u +%Y-%m-%d)
+          /usr/lib/postgresql/17/bin/pg_dump "$DB_URL" --no-owner --no-privileges -n public -n auth -n storage -Fc -f "fmisb-$FECHA.dump"
+          ls -lh fmisb-$FECHA.dump
+      - uses: actions/upload-artifact@v4
+        with:
+          name: respaldo-${{ github.run_id }}
+          path: fmisb-*.dump
+          retention-days: 30
