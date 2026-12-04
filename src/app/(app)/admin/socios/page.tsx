@@ -1,4 +1,4 @@
-import { Button, Card, Empty, inputCls, Label, PageTitle, Pill } from "@/components/ui";
+import { Button, Card, Empty, inputCls, Label, Notice, PageTitle, Pill } from "@/components/ui";
 import { requireAdmin, type Profile } from "@/lib/auth";
 import { money } from "@/lib/format";
 import { resendInvite, updateMember } from "./actions";
@@ -6,7 +6,8 @@ import { CreateMemberForm } from "./create-form";
 
 export const metadata = { title: "Socios" };
 
-export default async function MembersPage() {
+export default async function MembersPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
+  const { ok, error } = await searchParams;
   const { supabase } = await requireAdmin();
   const [{ data: profiles }, { data: balances }] = await Promise.all([
     supabase.from("profiles").select("*").order("active", { ascending: false }).order("full_name"),
@@ -17,6 +18,8 @@ export default async function MembersPage() {
   return (
     <>
       <PageTitle>Socios ({list.filter((p) => p.active && p.is_member).length})</PageTitle>
+      {ok && <Notice>{ok}</Notice>}
+      {error && <Notice tone="bad">{error}</Notice>}
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr] items-start">
         <div className="flex flex-col gap-3">
           {list.length === 0 && <Card><Empty>Aún no hay socios.</Empty></Card>}

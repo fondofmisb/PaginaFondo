@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { createServiceClient } from "@/lib/supabase/server";
 
@@ -48,5 +49,8 @@ export async function updateMember(fd: FormData) {
 export async function resendInvite(fd: FormData) {
   await requireAdmin();
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "";
-  await createServiceClient().auth.admin.inviteUserByEmail(String(fd.get("email")), { redirectTo: `${site}/auth/confirm?next=/auth/clave` });
+  const email = String(fd.get("email"));
+  const { error } = await createServiceClient().auth.admin.inviteUserByEmail(email, { redirectTo: `${site}/auth/confirm?next=/auth/clave` });
+  if (error) redirect("/admin/socios?error=" + encodeURIComponent("No se pudo reenviar la invitación: " + error.message));
+  redirect("/admin/socios?ok=" + encodeURIComponent(`Invitación reenviada a ${email}. Solo sirve el enlace del correo más reciente.`));
 }
