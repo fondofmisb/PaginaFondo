@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { Button, Field, inputCls, Notice } from "@/components/ui";
+import { Button, Field, Notice } from "@/components/ui";
+import { PasswordInput } from "@/components/password-input";
 import { setPassword } from "../../login/actions";
 
 export function PasswordForm({ needsConsent }: { needsConsent: boolean }) {
@@ -9,10 +10,10 @@ export function PasswordForm({ needsConsent }: { needsConsent: boolean }) {
   return (
     <form action={action} className="flex flex-col gap-4">
       <Field label="Nueva contraseña" hint="Mínimo 8 caracteres">
-        <input id="password" name="password" type="password" required minLength={8} autoComplete="new-password" className={inputCls} />
+        <PasswordInput id="password" name="password" required minLength={8} autoComplete="new-password" />
       </Field>
       <Field label="Repite la contraseña">
-        <input id="confirm" name="confirm" type="password" required autoComplete="new-password" className={inputCls} />
+        <PasswordInput id="confirm" name="confirm" required autoComplete="new-password" />
       </Field>
       {needsConsent && (
         <label className="flex gap-2 text-sm items-start">

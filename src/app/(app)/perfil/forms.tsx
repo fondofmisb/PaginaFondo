@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { Button, Field, inputCls, Notice } from "@/components/ui";
+import { PasswordInput } from "@/components/password-input";
 import { changePassword, updateProfile } from "./actions";
 import type { Profile } from "@/lib/auth";
 
@@ -25,7 +26,7 @@ export function PasswordForm() {
   const [state, action, pending] = useActionState(changePassword, null);
   return (
     <form action={action} className="flex flex-col gap-3">
-      <Field label="Nueva contraseña"><input id="new-password" name="password" type="password" minLength={8} required autoComplete="new-password" className={inputCls} /></Field>
+      <Field label="Nueva contraseña"><PasswordInput id="new-password" name="password" minLength={8} required autoComplete="new-password" /></Field>
       {state?.error && <Notice tone="bad">{state.error}</Notice>}
       {state?.ok && <Notice>{state.ok}</Notice>}
       <Button variant="outline" disabled={pending}>Cambiar contraseña</Button>

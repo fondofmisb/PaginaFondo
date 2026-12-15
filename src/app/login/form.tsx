@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { Button, Field, inputCls, Notice } from "@/components/ui";
+import { PasswordInput } from "@/components/password-input";
 import { login } from "./actions";
 
 export function LoginForm() {
@@ -13,7 +14,7 @@ export function LoginForm() {
         <input id="email" name="email" type="email" required autoComplete="email" className={inputCls} />
       </Field>
       <Field label="Contraseña">
-        <input id="password" name="password" type="password" required autoComplete="current-password" className={inputCls} />
+        <PasswordInput id="password" name="password" required autoComplete="current-password" />
       </Field>
       {state?.error && <Notice tone="bad">{state.error}</Notice>}
       <Button disabled={pending}>{pending ? "Entrando…" : "Entrar"}</Button>
