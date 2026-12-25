@@ -1,0 +1,32 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "iconPath": "public/icons/icon.svg",
+  "defaultThreadEnvMode": "local",
+  "scripts": [
+    {
+      "name": "Instalar",
+      "command": "npm ci",
+      "icon": "configure",
+      "runOnWorktreeCreate": true,
+      "async": false
+    },
+    {
+      "name": "Abrir la página",
+      "command": "npm run dev",
+      "icon": "play",
+      "previewUrl": "http://localhost:3000",
+      "autoOpenPreview": true,
+      "stopOnSettle": true
+    },
+    {
+      "name": "Revisar tipos",
+      "command": "npx tsc --noEmit",
+      "icon": "test"
+    },
+    {
+      "name": "Revisar estilo",
+      "command": "npx eslint src",
+      "icon": "lint"
+    }
+  ]
+}
