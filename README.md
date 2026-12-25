@@ -9,6 +9,10 @@ Plataforma web del **Fondo Monetario de Inversiones Sánchez Barón**: aportes c
 
 Las reglas del fondo están en [docs/reglas-del-fondo.md](docs/reglas-del-fondo.md) y la puesta en marcha en [docs/puesta-en-marcha.md](docs/puesta-en-marcha.md).
 
+## Trabajar con agentes (T3 Code, Codex, Antigravity, Claude)
+
+El contexto y las reglas para los agentes están en [AGENTS.md](AGENTS.md). `t3.json` deja listos en T3 Code los botones de instalar, abrir la página y revisar el código.
+
 ## Desarrollo local
 
 Requiere Node 22 y Docker.

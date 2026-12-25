@@ -10,7 +10,7 @@ Todas las cuentas a nombre de **fondofmisb@gmail.com** (cláusula décima quinta
 5. **Authentication → Emails → Templates:** pegar `supabase/templates/invite.html` (Invite user) y `supabase/templates/recovery.html` (Reset password).
 6. **Authentication → Emails → SMTP Settings:** activar SMTP propio con Gmail:
    host `smtp.gmail.com`, puerto `465`, usuario `fondofmisb@gmail.com`, contraseña = contraseña de aplicación de Google (Cuenta de Google → Seguridad → Verificación en 2 pasos → Contraseñas de aplicaciones).
-7. Crear el primer administrador: `node --env-file=.env.production.local scripts/crear-admin.mjs "Victor Manuel Sánchez Salazar" manuelle1022@gmail.com`.
+7. Crear el primer administrador: `node --env-file=.env.production.local scripts/crear-admin.mjs "Nombre del administrador" correo@ejemplo.com`.
 
 ## 2. Vercel
 1. Importar el repositorio. Variables de entorno:
